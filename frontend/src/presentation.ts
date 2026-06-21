@@ -84,7 +84,10 @@ export function localizeExecutionState(value: string): string {
   return localizeToken(value, EXECUTION_STATE_LABELS);
 }
 
-export function localizeVerdict(value: string): string {
+export function localizeVerdict(value?: string): string {
+  if (!value) {
+    return "待生成结论";
+  }
   return localizePlainText(localizeToken(value, VERDICT_LABELS));
 }
 

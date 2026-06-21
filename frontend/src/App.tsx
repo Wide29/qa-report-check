@@ -94,11 +94,12 @@ export default function App() {
     preserveCurrentSelectionOnMissingPreferred = true,
   ) {
     const taskPayload = await fetchAuditTasks();
-    if (taskPayload.items.length === 0) {
+    const normalizedRows = normalizeTaskRows(taskPayload.items);
+
+    if (normalizedRows.length === 0) {
+      setRows([]);
       return;
     }
-
-    const normalizedRows = normalizeTaskRows(taskPayload.items);
 
     setRows(normalizedRows);
     setSelectedTaskId((current) =>
@@ -114,7 +115,11 @@ export default function App() {
   async function handleImported(items: ImportedTaskRecord[]) {
     const latestImportedTaskId = items.at(-1)?.auditTask.id;
 
-    await refreshAuditTasks(latestImportedTaskId, false);
+    try {
+      await refreshAuditTasks(latestImportedTaskId, false);
+    } catch {
+      // 刷新失败也不影响导入成功，保留现有任务列表
+    }
     setStatusMessage(`已完成 ${items.length} 个题包导入，可继续发起批量审查。`);
   }
 

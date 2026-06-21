@@ -3,7 +3,7 @@ export type AuditTaskRow = {
   taskName: string;
   readinessState: string;
   executionState: string;
-  latestVerdict: string;
+  latestVerdict?: string;
   latestScore?: number | null;
   latestSummary?: string | null;
   latestProvider?: string | null;
