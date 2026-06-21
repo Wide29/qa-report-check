@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "batch-qa-audit-backend"
+version = "0.1.0"
+description = "Backend scaffold for the Batch QA Audit Workbench."
+requires-python = ">=3.9"
+dependencies = [
+  "fastapi>=0.128,<0.137",
+  "httpx>=0.28,<0.29",
+  "pydantic>=2.11,<3.0",
+  "python-multipart>=0.0.20,<0.1",
+  "python-dotenv>=1.1,<2",
+  "sqlalchemy>=2.0,<2.1",
+  "uvicorn>=0.35,<0.36",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4,<9.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+addopts = ["--import-mode=importlib"]
+pythonpath = ["."]
+testpaths = ["tests"]
